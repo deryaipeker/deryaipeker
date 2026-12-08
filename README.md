@@ -13,7 +13,6 @@
 ### ⚡ About Me
 
 - 🔌 **Electrical & Electronics Engineering** student interested in **Embedded Systems**, **Digital Design (FPGA / VHDL)**, and **Signal Processing**
-- 🛠️ Currently building [**PocketLab-EE304**](https://github.com/deryaipeker/PocketLab-EE304) — an STM32-based digital oscilloscope and function generator
 - 🔬 I enjoy bridging hardware and software: writing bare-metal C for microcontrollers, designing digital logic in VHDL, and visualizing real-world signals with Python
 - 🎯 Focused on hands-on lab projects, clean code, and learning how systems work from the register level up
 
@@ -42,13 +41,8 @@
 
 ---
 
-### 📌 Featured Project
 
-| Project | Description | Stack |
-| :--- | :--- | :--- |
-| ⚡ [**PocketLab-EE304**](https://github.com/deryaipeker/PocketLab-EE304) | Portable digital oscilloscope and function generator built on `STM32F107VC` (`EasyMx PRO v7`) with TFT display and Python PC viewer. | `STM32` `CMSIS C` `Python` `UART` `I2C` |
 
----
 
 <div align="center">
   <img src="./assets/footer-wave.svg" alt="Footer Signal Wave" width="100%" />
