@@ -1,0 +1,169 @@
+<svg width="900" height="260" viewBox="0 0 900 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D1A"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#171230"/>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="900" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E879F9" stop-opacity="0.7"/>
+    </linearGradient>
+
+    <linearGradient id="nameGrad" x1="220" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <linearGradient id="sineGrad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.15"/>
+      <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="75%" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <linearGradient id="clkGrad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.15"/>
+      <stop offset="30%" stop-color="#C084FC" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#E879F9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <filter id="glowCyan" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowPurple" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="896" height="256" rx="18"/>
+    </clipPath>
+
+    <pattern id="scopeGrid" width="45" height="45" patternUnits="userSpaceOnUse">
+      <path d="M 45 0 L 0 0 0 45" fill="none" stroke="#1E293B" stroke-width="0.9"/>
+    </pattern>
+
+    <style>
+      .wave-sine {
+        animation: slideWave 4.5s linear infinite;
+      }
+      .wave-clk {
+        animation: slideClk 6s linear infinite;
+      }
+      .led-blink {
+        animation: blinkLed 1.8s ease-in-out infinite;
+      }
+      .pulse-ring {
+        animation: pulseRing 2.2s ease-out infinite;
+        transform-origin: 822px 28px;
+      }
+      @keyframes slideWave {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-180px); }
+      }
+      @keyframes slideClk {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-120px); }
+      }
+      @keyframes blinkLed {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes pulseRing {
+        0% { transform: scale(0.8); opacity: 0.8; }
+        100% { transform: scale(2.1); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Main Card -->
+  <rect x="2" y="2" width="896" height="256" rx="18" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2"/>
+
+  <!-- Clipped Interior -->
+  <g clip-path="url(#cardClip)">
+    <!-- Oscilloscope Graticule Grid -->
+    <rect x="0" y="0" width="900" height="260" fill="url(#scopeGrid)" opacity="0.65"/>
+    <!-- Center Axes -->
+    <line x1="0" y1="130" x2="900" y2="130" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+    <line x1="450" y1="0" x2="450" y2="260" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
+
+    <!-- Subtle Ambient Glow Orbs -->
+    <circle cx="150" cy="60" r="140" fill="#0EA5E9" opacity="0.07"/>
+    <circle cx="760" cy="210" r="150" fill="#A855F7" opacity="0.08"/>
+
+    <!-- CH1: Animated Sine Wave (period = 180px) -->
+    <g class="wave-sine" filter="url(#glowCyan)">
+      <path d="M -180 182
+               Q -135 128, -90 182 T 0 182
+               Q 45 128, 90 182 T 180 182
+               Q 225 128, 270 182 T 360 182
+               Q 405 128, 450 182 T 540 182
+               Q 585 128, 630 182 T 720 182
+               Q 765 128, 810 182 T 900 182
+               Q 945 128, 990 182 T 1080 182"
+            stroke="url(#sineGrad)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- CH2: Animated Digital FPGA Clock / PWM Wave (period = 120px) -->
+    <g class="wave-clk" filter="url(#glowPurple)">
+      <path d="M -120 226 L -80 226 L -80 202 L -40 202 L -40 226
+               L 0 226 L 40 226 L 40 202 L 80 202 L 80 226
+               L 120 226 L 160 226 L 160 202 L 200 202 L 200 226
+               L 240 226 L 280 226 L 280 202 L 320 202 L 320 226
+               L 360 226 L 400 226 L 400 202 L 440 202 L 440 226
+               L 480 226 L 520 226 L 520 202 L 560 202 L 560 226
+               L 600 226 L 640 226 L 640 202 L 680 202 L 680 226
+               L 720 226 L 760 226 L 760 202 L 800 202 L 800 226
+               L 840 226 L 880 226 L 880 202 L 920 202 L 920 226
+               L 960 226 L 1000 226 L 1000 202 L 1040 202 L 1040 226"
+            stroke="url(#clkGrad)" stroke-width="1.9" fill="none" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Top Oscilloscope HUD Bar -->
+    <rect x="22" y="16" width="136" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="34" y="32" fill="#38BDF8" font-family="'Segoe UI', 'Ubuntu', monospace" font-size="11" font-weight="600">CH1: STM32 / C</text>
+
+    <rect x="168" y="16" width="144" height="24" rx="6" fill="#0F172A" stroke="#C084FC" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="180" y="32" fill="#D8B4FE" font-family="'Segoe UI', 'Ubuntu', monospace" font-size="11" font-weight="600">CH2: FPGA / VHDL</text>
+
+    <!-- Live Status Badge Top Right -->
+    <rect x="806" y="16" width="72" height="24" rx="12" fill="#052E16" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="822" cy="28" r="4" fill="#22C55E" class="pulse-ring"/>
+    <circle cx="822" cy="28" r="3.5" fill="#4ADE80" class="led-blink"/>
+    <text x="833" y="32" fill="#86EFAC" font-family="'Segoe UI', 'Ubuntu', monospace" font-size="11" font-weight="700">RUN</text>
+
+    <!-- Main Identity Typography -->
+    <text x="450" y="96" text-anchor="middle" fill="url(#nameGrad)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="38" font-weight="800" letter-spacing="0.5">
+      Hi, I'm Derya İpek Er
+    </text>
+
+    <text x="450" y="128" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16" font-weight="500" letter-spacing="0.4">
+      Electrical &amp; Electronics Engineering Student
+    </text>
+
+    <!-- Pill Tags -->
+    <g font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="11.5" font-weight="600">
+      <rect x="206" y="143" width="142" height="26" rx="13" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="277" y="160" text-anchor="middle" fill="#7DD3FC">Embedded Systems</text>
+
+      <rect x="360" y="143" width="128" height="26" rx="13" fill="#0F172A" fill-opacity="0.88" stroke="#A855F7" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="424" y="160" text-anchor="middle" fill="#D8B4FE">FPGA &amp; VHDL</text>
+
+      <rect x="500" y="143" width="194" height="26" rx="13" fill="#0F172A" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="597" y="160" text-anchor="middle" fill="#6EE7B7">Signals &amp; Hardware Design</text>
+    </g>
+  </g>
+</svg>
